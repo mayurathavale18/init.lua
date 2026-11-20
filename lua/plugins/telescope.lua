@@ -22,6 +22,28 @@ end, { desc = "Search project text" })
 
 vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find open buffers" })
 
+vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Find help tags" })
+vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Find keymaps" })
+vim.keymap.set("n", "<leader>fc", builtin.commands, { desc = "Find commands" })
+vim.keymap.set("n", "<leader>fr", builtin.resume, { desc = "Resume last picker" })
+vim.keymap.set("n", "<leader>f.", builtin.oldfiles, { desc = "Find recent files" })
+vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Find diagnostics" })
+
+vim.keymap.set("n", "<leader>fw", function()
+  builtin.grep_string({ cwd = project_root() })
+end, { desc = "Find word in project" })
+
+vim.keymap.set("x", "<leader>fw", function()
+  local lines = vim.fn.getregion(vim.fn.getpos("v"), vim.fn.getpos("."), {
+    type = vim.fn.mode(),
+  })
+  builtin.grep_string({
+    cwd = project_root(),
+    search = table.concat(lines, "\n"),
+    additional_args = #lines > 1 and { "--multiline" } or nil,
+  })
+end, { desc = "Find selection in project" })
+
 vim.keymap.set("n", "<leader>ft", function()
   local actions = require("telescope.actions")
   local state = require("telescope.actions.state")

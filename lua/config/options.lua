@@ -7,6 +7,21 @@ vim.opt.undofile = true
 -- Use the system clipboard explicitly through the + register.
 vim.opt.clipboard = ""
 
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.signcolumn = "yes"
+vim.opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = vim.api.nvim_create_augroup("HighlightYank", { clear = true }),
+  callback = function()
+    vim.hl.on_yank()
+  end,
+})
+
 -- Use four-space editing indents by default and preserve eight-column hard tabs.
 vim.opt.tabstop = 8
 vim.opt.shiftwidth = 4
