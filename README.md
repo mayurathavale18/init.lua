@@ -24,6 +24,7 @@ Start Neovim from a shell that exposes the tools you use on `PATH`. Ghostty and 
 | Rust | Rust and Cargo via rustup, with `rust-analyzer`, `rust-src`, `clippy`, and `rustfmt`. The debugger uses `xcrun lldb-dap` from Apple's Command Line Tools. |
 | Python | Python 3, `ty` for LSP, Ruff for lint and format, and an isolated `debugpy` installation for debugging. Tested with Python 3.15. |
 | TypeScript | Bun and a project-local TypeScript 7 compiler. Biome starts when the project includes both a local Biome dependency and a `biome.json` or `biome.jsonc`. Debugging uses Node and standalone Microsoft js-debug. |
+| Lua | LuaLS for Neovim API and plugin-spec completion, diagnostics, and manual formatting. |
 
 ### Go and Rust
 
@@ -77,6 +78,14 @@ nvim_data="${XDG_DATA_HOME:-$HOME/.local/share}/${NVIM_APPNAME:-nvim}"
   mv "$js_debug_tmp/js-debug" "$nvim_data/tools/js-debug"
 )
 ```
+
+### Lua
+
+```sh
+brew install lua-language-server
+```
+
+LuaLS enables completion and signature help for Neovim APIs such as `vim.pack.add`, and `Space c f` formats the current Lua buffer. Projects with `init.lua` and `nvim-pack-lock.json` also load Neovim's runtime type definitions and LuaJIT settings. Tested with LuaLS 3.19.2.
 
 ## Keymaps
 

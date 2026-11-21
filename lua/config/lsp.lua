@@ -5,6 +5,7 @@ local formatters = {
   ruff = true,
   biome = true,
   rust_analyzer = true,
+  lua_ls = true,
 }
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -38,4 +39,4 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
-vim.lsp.enable({ "gopls", "rust_analyzer", "ty", "tsc", "ruff", "biome" })
+vim.lsp.enable({ "gopls", "rust_analyzer", "ty", "tsc", "ruff", "biome", "lua_ls" })

@@ -1,6 +1,6 @@
 vim.pack.add({ "https://github.com/nvim-treesitter/nvim-treesitter" })
 
-local parsers = { "go", "rust", "python", "typescript", "tsx", "json", "toml" }
+local parsers = { "go", "rust", "python", "typescript", "tsx", "json", "toml", "markdown", "markdown_inline", "html", "yaml", "latex", "lua" }
 
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("TreeSitterHighlighting", { clear = true }),
