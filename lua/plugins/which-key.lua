@@ -10,6 +10,7 @@ which_key.add({
   { "<leader>D", group = "Debug" },
   { "<leader>f", group = "Find" },
   { "<leader>g", group = "Git" },
+  { "<leader>m", group = "Markdown" },
   { "<leader>q", group = "Quickfix" },
   { "<leader>t", group = "Tests" },
   { "<leader>T", group = "Tabs" },

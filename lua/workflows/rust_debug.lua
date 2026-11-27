@@ -2,12 +2,6 @@ local dap = require("dap")
 local M = {}
 local building = false
 
-dap.adapters["lldb-dap"] = {
-  type = "executable",
-  command = "xcrun",
-  args = { "lldb-dap" },
-}
-
 local function cargo_binaries(output)
   local binaries, seen = {}, {}
   for line in output:gmatch("[^\n]+") do

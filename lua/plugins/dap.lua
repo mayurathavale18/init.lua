@@ -2,6 +2,12 @@ vim.pack.add({ "https://github.com/mfussenegger/nvim-dap" })
 
 local dap = require("dap")
 
+dap.adapters["lldb-dap"] = {
+  type = "executable",
+  command = "xcrun",
+  args = { "lldb-dap" },
+}
+
 vim.keymap.set("n", "<leader>Db", dap.toggle_breakpoint, { desc = "Toggle breakpoint" })
 vim.keymap.set("n", "<leader>Dc", dap.continue, { desc = "Continue debugger" })
 vim.keymap.set("n", "<leader>Dn", dap.step_over, { desc = "Step over" })
